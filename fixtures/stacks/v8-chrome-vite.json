@@ -1,0 +1,27 @@
+{
+  "description": "V8 (Chrome), a Vite production bundle with hashed file names and a query string",
+  "stacktrace": "TypeError: Cannot read properties of null (reading 'price')\n    at CartTotal (https://shop.example.com/assets/index-B3kd91xZ.js:40:18211)\n    at Xh (https://shop.example.com/assets/vendor-react-Cq1x2Lop.js:1:84211)\n    at https://shop.example.com/assets/index-B3kd91xZ.js?v=3:12:99",
+  "frames": [
+    {
+      "function": "CartTotal",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 40,
+      "column": 18211,
+      "inApp": true
+    },
+    {
+      "function": "Xh",
+      "file": "https://shop.example.com/assets/vendor-react-Cq1x2Lop.js",
+      "line": 1,
+      "column": 84211,
+      "inApp": true
+    },
+    {
+      "function": null,
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js?v=3",
+      "line": 12,
+      "column": 99,
+      "inApp": true
+    }
+  ]
+}

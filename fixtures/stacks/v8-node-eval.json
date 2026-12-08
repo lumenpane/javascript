@@ -1,0 +1,20 @@
+{
+  "description": "V8: a frame inside eval",
+  "stacktrace": "ReferenceError: x is not defined\n    at eval (eval at run (/app/dist/sandbox.js:10:3), <anonymous>:1:1)\n    at run (/app/dist/sandbox.js:10:3)",
+  "frames": [
+    {
+      "function": "eval",
+      "file": "<eval>",
+      "line": null,
+      "column": null,
+      "inApp": false
+    },
+    {
+      "function": "run",
+      "file": "/app/dist/sandbox.js",
+      "line": 10,
+      "column": 3,
+      "inApp": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "V8 (Chrome), an error thrown from a browser extension's script",
+  "stacktrace": "Error: extension broke\n    at chrome-extension://abcdefghijklmnop/content.js:1:200\n    at HTMLDocument.<anonymous> (https://shop.example.com/assets/index-B3kd91xZ.js:2:10)",
+  "frames": [
+    {
+      "function": null,
+      "file": "chrome-extension://abcdefghijklmnop/content.js",
+      "line": 1,
+      "column": 200,
+      "inApp": false
+    },
+    {
+      "function": "HTMLDocument.<anonymous>",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 2,
+      "column": 10,
+      "inApp": true
+    }
+  ]
+}

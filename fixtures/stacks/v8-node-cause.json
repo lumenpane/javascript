@@ -1,0 +1,20 @@
+{
+  "description": "V8 with an Error cause, as @lumenpane/core sends it: parsing stops at the first `Caused by:` line, so the cause's frames don't change grouping",
+  "stacktrace": "Error: checkout failed\n    at CheckoutService.pay (/app/dist/checkout.service.js:30:11)\n    at async CheckoutController.post (/app/dist/checkout.controller.js:9:5)\nCaused by: RangeError: connection pool exhausted\n    at Pool.acquire (/app/node_modules/pg-pool/index.js:45:11)\n    at Db.query (/app/dist/db.js:14:20)",
+  "frames": [
+    {
+      "function": "CheckoutService.pay",
+      "file": "/app/dist/checkout.service.js",
+      "line": 30,
+      "column": 11,
+      "inApp": true
+    },
+    {
+      "function": "CheckoutController.post",
+      "file": "/app/dist/checkout.controller.js",
+      "line": 9,
+      "column": 5,
+      "inApp": true
+    }
+  ]
+}

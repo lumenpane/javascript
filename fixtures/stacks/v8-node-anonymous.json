@@ -1,0 +1,41 @@
+{
+  "description": "V8: anonymous functions, constructors, native and Promise.all frames",
+  "stacktrace": "Error: boom\n    at new Repo (/app/dist/repo.js:3:1)\n    at /app/dist/main.js:7:9\n    at Array.map (<anonymous>)\n    at Promise.all (index 0)\n    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+  "frames": [
+    {
+      "function": "Repo",
+      "file": "/app/dist/repo.js",
+      "line": 3,
+      "column": 1,
+      "inApp": true
+    },
+    {
+      "function": null,
+      "file": "/app/dist/main.js",
+      "line": 7,
+      "column": 9,
+      "inApp": true
+    },
+    {
+      "function": "Array.map",
+      "file": "<anonymous>",
+      "line": null,
+      "column": null,
+      "inApp": false
+    },
+    {
+      "function": "Promise.all",
+      "file": "index 0",
+      "line": null,
+      "column": null,
+      "inApp": false
+    },
+    {
+      "function": "Module._compile",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1730,
+      "column": 14,
+      "inApp": false
+    }
+  ]
+}

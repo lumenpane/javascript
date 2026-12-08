@@ -1,0 +1,34 @@
+{
+  "description": "V8 (Node.js 24), a NestJS service called from a controller, through dependencies and runtime internals",
+  "stacktrace": "TypeError: Cannot read properties of undefined (reading 'id')\n    at OrdersService.place (/app/dist/orders/orders.service.js:42:17)\n    at async OrdersController.create (/app/dist/orders/orders.controller.js:12:5)\n    at async /app/node_modules/@nestjs/core/router/router-execution-context.js:46:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)",
+  "frames": [
+    {
+      "function": "OrdersService.place",
+      "file": "/app/dist/orders/orders.service.js",
+      "line": 42,
+      "column": 17,
+      "inApp": true
+    },
+    {
+      "function": "OrdersController.create",
+      "file": "/app/dist/orders/orders.controller.js",
+      "line": 12,
+      "column": 5,
+      "inApp": true
+    },
+    {
+      "function": null,
+      "file": "/app/node_modules/@nestjs/core/router/router-execution-context.js",
+      "line": 46,
+      "column": 28,
+      "inApp": false
+    },
+    {
+      "function": "process.processTicksAndRejections",
+      "file": "node:internal/process/task_queues",
+      "line": 105,
+      "column": 5,
+      "inApp": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Gecko (Firefox): fn@url:line:col, anonymous frames as @url",
+  "stacktrace": "CartTotal@https://shop.example.com/assets/index-B3kd91xZ.js:40:18211\nXh@https://shop.example.com/assets/vendor-react-Cq1x2Lop.js:1:84211\n@https://shop.example.com/assets/index-B3kd91xZ.js:12:99\npromise callback*checkout@https://shop.example.com/assets/index-B3kd91xZ.js:55:3",
+  "frames": [
+    {
+      "function": "CartTotal",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 40,
+      "column": 18211,
+      "inApp": true
+    },
+    {
+      "function": "Xh",
+      "file": "https://shop.example.com/assets/vendor-react-Cq1x2Lop.js",
+      "line": 1,
+      "column": 84211,
+      "inApp": true
+    },
+    {
+      "function": null,
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 12,
+      "column": 99,
+      "inApp": true
+    },
+    {
+      "function": "checkout",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 55,
+      "column": 3,
+      "inApp": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "description": "JavaScriptCore (Safari): like Gecko, plus `global code` and [native code] frames",
+  "stacktrace": "CartTotal@https://shop.example.com/assets/index-B3kd91xZ.js:40:18211\nmap@[native code]\nglobal code@https://shop.example.com/assets/index-B3kd91xZ.js:1:1",
+  "frames": [
+    {
+      "function": "CartTotal",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 40,
+      "column": 18211,
+      "inApp": true
+    },
+    {
+      "function": "map",
+      "file": "[native code]",
+      "line": null,
+      "column": null,
+      "inApp": false
+    },
+    {
+      "function": "global code",
+      "file": "https://shop.example.com/assets/index-B3kd91xZ.js",
+      "line": 1,
+      "column": 1,
+      "inApp": true
+    }
+  ]
+}
