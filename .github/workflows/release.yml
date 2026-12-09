@@ -30,6 +30,7 @@ jobs:
       # With pending changesets: opens or updates the "Version packages" PR.
       # Without: publishes any package version that isn't on npm yet.
       - uses: changesets/action@v1
+        id: changesets
         if: steps.npm.outputs.token == 'true'
         with:
           version: pnpm changeset version
@@ -41,3 +42,6 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+      # `changeset publish` tags each released package in the runner; send the tags to GitHub.
+      - if: steps.changesets.outputs.published == 'true'
+        run: git push origin --tags
