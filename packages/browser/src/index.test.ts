@@ -85,4 +85,35 @@ describe('@lumenpane/browser', () => {
     expect(calls[0]?.body.resourceLogs[0]?.scopeLogs[0]?.logRecords).toHaveLength(1);
     expect(new Headers(calls[0]?.init.headers).get('authorization')).toBe('Bearer pk_new');
   });
+
+  it('sends clicks and navigations as breadcrumbs, without query strings or input values', async () => {
+    const calls = stubFetch();
+    const client = init({
+      apiKey: 'pk_x',
+      service: 'web',
+      endpoint: 'https://ingest.example.test',
+    });
+    document.body.innerHTML =
+      '<button id="pay" class="btn primary">Pay <b>now</b></button><input name="card" value="4242"><div class="who">ann@example.test</div>';
+    (document.querySelector('#pay b') as HTMLElement).click();
+    (document.querySelector('input') as HTMLElement).click();
+    (document.querySelector('.who') as HTMLElement).click();
+    history.pushState({}, '', '/checkout?coupon=SECRET');
+    client.captureException(new Error('declined'));
+    await client.flush();
+
+    const crumbs = JSON.parse(attr(calls[0]?.body, 'lumenpane.breadcrumbs') ?? '[]') as {
+      category: string;
+      message: string;
+    }[];
+    expect(crumbs.map((c) => [c.category, c.message])).toEqual([
+      ['ui.click', 'button#pay.btn.primary "Pay now"'],
+      ['ui.click', 'input "card"'],
+      ['ui.click', 'div.who'],
+      ['navigation', '/ → /checkout'],
+    ]);
+    expect(JSON.stringify(crumbs)).not.toContain('SECRET');
+    expect(JSON.stringify(crumbs)).not.toContain('4242');
+    expect(JSON.stringify(crumbs)).not.toContain('ann@');
+  });
 });

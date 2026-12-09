@@ -1,5 +1,5 @@
 import type { Client } from './client.js';
-import type { CaptureContext, User } from './types.js';
+import type { BreadcrumbInput, CaptureContext, User } from './types.js';
 
 /**
  * The client `init()` created. One per runtime: the top-level functions below use it, so app code
@@ -42,6 +42,11 @@ export function setTags(tags: Record<string, string>): void {
 
 export function setExtra(key: string, value: unknown): void {
   getClient()?.scope.setExtra(key, value);
+}
+
+/** Records a breadcrumb for later events, e.g. `addBreadcrumb({ category: 'cart', message: 'checkout started' })`. */
+export function addBreadcrumb(breadcrumb: BreadcrumbInput): void {
+  getClient()?.addBreadcrumb(breadcrumb);
 }
 
 /** Sends queued events; resolves true when everything went out within `timeoutMs`. */

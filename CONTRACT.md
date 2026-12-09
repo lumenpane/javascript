@@ -62,6 +62,7 @@ phase.
 | `lumenpane.fingerprint` | Optional string array: replaces server grouping |
 | `lumenpane.event_id` | Client-generated UUID, returned by `captureException`; the server stores the event under it |
 | `lumenpane.extra.<key>` | Extra context, JSON-encoded when not a string |
+| `lumenpane.breadcrumbs` | JSON array of what happened before, oldest first: `[{ t, category, level?, message, data? }]` (`t` in Unix ms, `data` string values). The server keeps it when it is an array of at most 32 KB (UTF-8), otherwise drops it; the SDKs send at most 30 KB, dropping the oldest |
 | other string attributes | Tags, e.g. `mechanism`, `http.route`, `url.path` (never query strings) |
 
 Tags may not start with `exception.` or `lumenpane.`; the SDKs drop such keys.

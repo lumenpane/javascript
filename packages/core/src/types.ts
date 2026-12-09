@@ -7,6 +7,23 @@ export interface User {
   username?: string;
 }
 
+/**
+ * Something that happened before an error: a console line, a request, a navigation, a click.
+ * Sent with each event as `lumenpane.breadcrumbs` (CONTRACT.md).
+ */
+export interface Breadcrumb {
+  /** Unix milliseconds. */
+  t: number;
+  /** `console`, `fetch`, `xhr`, `navigation`, `ui.click`, or your own. */
+  category: string;
+  level?: 'error' | 'warning' | 'info' | 'debug';
+  message: string;
+  data?: Record<string, string>;
+}
+
+/** A breadcrumb as integrations and app code pass it; `t` defaults to now. */
+export type BreadcrumbInput = Omit<Breadcrumb, 't'> & { t?: number };
+
 /** Extra data for one capture, merged over the client's scope. */
 export interface CaptureContext {
   level?: Level;
@@ -31,6 +48,8 @@ export interface CapturedEvent {
   tags: Record<string, string>;
   extra: Record<string, unknown>;
   fingerprint: string[] | undefined;
+  /** Oldest first. */
+  breadcrumbs: Breadcrumb[];
 }
 
 export interface ClientOptions {
@@ -48,6 +67,10 @@ export interface ClientOptions {
   enabled?: boolean;
   /** Share of events to send, from 0 to 1. Defaults to 1. */
   sampleRate?: number;
+  /** Breadcrumbs kept and sent with each event, newest last. Defaults to 50; 0 turns them off. */
+  maxBreadcrumbs?: number;
+  /** Change or drop (return null) a breadcrumb before it is recorded, e.g. to scrub URLs. */
+  beforeBreadcrumb?: (breadcrumb: Breadcrumb) => Breadcrumb | null;
   /** Change or drop (return null) an event before it is sent. */
   beforeSend?: (event: CapturedEvent) => CapturedEvent | null;
   /** Log SDK problems (failed sends, dropped events) to the console. */

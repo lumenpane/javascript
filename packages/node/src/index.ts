@@ -1,9 +1,12 @@
 import { hostname } from 'node:os';
 import {
+  type BreadcrumbIntegrations,
   Client,
   type ClientOptions,
   createFetchTransport,
   getClient,
+  instrumentConsole,
+  instrumentFetch,
   logsUrl,
   setCurrentClient,
 } from '@lumenpane/core';
@@ -20,6 +23,13 @@ export interface NodeOptions extends ClientOptions {
   exitOnUncaught?: boolean;
   /** Milliseconds to wait for queued events when the process is exiting. Defaults to 2,000. */
   shutdownTimeout?: number;
+  /**
+   * Automatic breadcrumbs: console lines and `fetch` calls. Off by default: a Node process serves
+   * many requests at once and breadcrumbs are process-wide, so an error would carry other
+   * requests' lines. Turn on (`true`, or `{ fetch: false }` etc.) for workers, scripts and CLIs.
+   * Installed by the first `init()`.
+   */
+  breadcrumbs?: Pick<BreadcrumbIntegrations, 'console' | 'fetch'> | boolean;
 }
 
 /**
@@ -45,10 +55,17 @@ export function init(options: NodeOptions): Client {
     timeout: options.shutdownTimeout ?? 2_000,
   };
   if (client.enabled && settings.globalHandlers) installOnce();
+  const crumbs = options.breadcrumbs;
+  if (client.enabled && crumbs && !breadcrumbsInstalled) {
+    breadcrumbsInstalled = true;
+    if (crumbs === true || crumbs.console !== false) instrumentConsole();
+    if (crumbs === true || crumbs.fetch !== false) instrumentFetch();
+  }
   return client;
 }
 
 let installed = false;
+let breadcrumbsInstalled = false;
 let settings = { globalHandlers: true, exitOnUncaught: true, timeout: 2_000 };
 
 /**

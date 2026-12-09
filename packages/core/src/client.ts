@@ -2,7 +2,13 @@ import { toException } from './exception.js';
 import { toLogsRequest } from './otlp.js';
 import { Scope } from './scope.js';
 import type { Transport } from './transport.js';
-import type { CaptureContext, CapturedEvent, ClientOptions } from './types.js';
+import type {
+  Breadcrumb,
+  BreadcrumbInput,
+  CaptureContext,
+  CapturedEvent,
+  ClientOptions,
+} from './types.js';
 import { SDK_VERSION } from './version.js';
 
 export const DEFAULT_ENDPOINT = 'https://ingest.lumenpane.com';
@@ -19,6 +25,11 @@ const FLUSH_DELAY_MS = 1_000;
 const MAX_BACKOFF_MS = 60_000;
 /** Failed sends in a row before the queue is dropped (backoff 1 s → 60 s: about 5 minutes). */
 const MAX_FAILURES = 10;
+const DEFAULT_BREADCRUMBS = 50;
+const MAX_CRUMB_MESSAGE = 500;
+const MAX_CRUMB_VALUE = 200;
+
+const clip = (s: string, max: number): string => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
 export interface ClientSetup {
   options: ClientOptions;
@@ -135,6 +146,41 @@ export class Client {
     }
     this.schedule();
     return event.eventId;
+  }
+
+  /**
+   * Records something that happened, sent with the next errors. Integrations add console lines,
+   * requests, navigations and clicks; call it for your own milestones (`checkout started`).
+   */
+  addBreadcrumb(breadcrumb: BreadcrumbInput): void {
+    const max = this.options.maxBreadcrumbs ?? DEFAULT_BREADCRUMBS;
+    if (!this.enabled || max <= 0) return;
+    try {
+      let crumb: Breadcrumb | null = {
+        t: breadcrumb.t ?? Date.now(),
+        category: clip(String(breadcrumb.category), 64),
+        message: clip(String(breadcrumb.message), MAX_CRUMB_MESSAGE),
+        ...(breadcrumb.level ? { level: breadcrumb.level } : {}),
+        ...(breadcrumb.data
+          ? {
+              data: Object.fromEntries(
+                Object.entries(breadcrumb.data)
+                  .slice(0, 10)
+                  .map(([k, v]) => [clip(k, 64), clip(String(v), MAX_CRUMB_VALUE)]),
+              ),
+            }
+          : {}),
+      };
+      if (this.options.beforeBreadcrumb) crumb = this.options.beforeBreadcrumb(crumb);
+      if (crumb) this.scope.addBreadcrumb(crumb, max);
+    } catch (err) {
+      this.log('could not record a breadcrumb', err);
+    }
+  }
+
+  /** The ingest URL this client sends to: integrations must not record their own sends. */
+  get ingestUrl(): string {
+    return logsUrl(this.options.endpoint);
   }
 
   /** Records a message as an error without a stack, e.g. an unexpected state. */

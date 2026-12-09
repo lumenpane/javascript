@@ -19,6 +19,11 @@ init({
 });
 ```
 
+Each error carries the last 50 breadcrumbs: console lines, `fetch` and XHR requests, route
+changes and clicks. URLs lose their query strings and fragments; clicks record the element, and
+text only for buttons, links and labels, never input values. Turn some off with `breadcrumbs: { console: false }`, or all with
+`breadcrumbs: false`; scrub them with `beforeBreadcrumb`.
+
 Report handled errors yourself:
 
 ```ts

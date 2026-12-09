@@ -1,5 +1,18 @@
 import { safeJson } from './exception.js';
-import type { CapturedEvent, Level } from './types.js';
+import type { Breadcrumb, CapturedEvent, Level } from './types.js';
+
+/** The ingest keeps up to 32 KB (UTF-8) of breadcrumbs JSON; stay under it, dropping the oldest. */
+const MAX_BREADCRUMBS_JSON = 30 * 1024;
+
+function breadcrumbsJson(crumbs: readonly Breadcrumb[]): string | null {
+  let from = 0;
+  while (from < crumbs.length) {
+    const json = JSON.stringify(crumbs.slice(from));
+    if (new TextEncoder().encode(json).length <= MAX_BREADCRUMBS_JSON) return json;
+    from += Math.max(1, Math.ceil((crumbs.length - from) / 4));
+  }
+  return null;
+}
 
 /** OTLP JSON `AnyValue`, the subset the SDK writes. */
 type AnyValue = { stringValue: string } | { arrayValue: { values: { stringValue: string }[] } };
@@ -37,6 +50,8 @@ function attributes(event: CapturedEvent): KeyValue[] {
       value: { arrayValue: { values: event.fingerprint.map((stringValue) => ({ stringValue })) } },
     });
   }
+  const crumbs = event.breadcrumbs?.length ? breadcrumbsJson(event.breadcrumbs) : null;
+  if (crumbs) attrs.push(str('lumenpane.breadcrumbs', crumbs));
   attrs.push(str('lumenpane.event_id', event.eventId));
   return attrs;
 }

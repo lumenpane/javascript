@@ -12,6 +12,7 @@ captureException(error, { level, user, tags, extra, fingerprint }) // → event 
 captureMessage('payment provider returned an unknown status', { level: 'warning' })
 setUser({ id: '42', email: 'a@example.com' }) // null clears it
 setTag('tenant', 'acme'); setTags({ … }); setExtra('cart', cart)
+addBreadcrumb({ category: 'checkout', message: 'payment started' }) // sent with later errors
 await flush(2000) // → true when everything was sent
 ```
 
@@ -27,6 +28,8 @@ await flush(2000) // → true when everything was sent
 | `enabled` | `true` | `false` makes every call a no-op |
 | `sampleRate` | `1` | Share of errors to send |
 | `beforeSend` | | `(event) => event \| null`: scrub or drop |
+| `maxBreadcrumbs` | `50` | Breadcrumbs sent with each error; `0` turns them off |
+| `beforeBreadcrumb` | | `(breadcrumb) => breadcrumb \| null`: scrub or drop |
 | `debug` | `false` | Log SDK problems to the console |
 
 Events are batched (sent a second after the first one, up to 50 per request) and never throw into
