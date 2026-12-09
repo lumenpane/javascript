@@ -40,6 +40,8 @@ importers:
         specifier: ^27
         version: 27.4.0
 
+  packages/cli: {}
+
   packages/core: {}
 
   packages/nestjs:

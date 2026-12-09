@@ -1,0 +1,31 @@
+{
+  "name": "@lumenpane/cli",
+  "version": "0.2.0",
+  "description": "Lumenpane command line: create releases and upload source maps from CI.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumenpane/javascript.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/lumenpane/javascript/tree/main/packages/cli#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "lumenpane": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

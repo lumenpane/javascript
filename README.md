@@ -11,6 +11,7 @@ them from any OTel SDK; these packages make it a few lines of setup.
 | [`@lumenpane/node`](packages/node) | Node.js: uncaught exceptions, unhandled rejections, flush on exit |
 | [`@lumenpane/nestjs`](packages/nestjs) | NestJS: unexpected exceptions with route context |
 | [`@lumenpane/core`](packages/core) | Shared client and transport (used by the others) |
+| [`@lumenpane/cli`](packages/cli) | CI: create releases and upload source maps |
 
 You need an API key with the `ingest` scope, created in Lumenpane under **API keys**. Ingest keys
 can only send errors, so they are safe in browser bundles.
