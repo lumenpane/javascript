@@ -1,6 +1,6 @@
 {
   "name": "@lumenpane/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lumenpane error tracking for Node.js: uncaught exceptions, unhandled rejections, flush on exit.",
   "license": "MIT",
   "repository": {
