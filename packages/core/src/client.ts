@@ -74,6 +74,7 @@ export class Client {
   private backoffMs = 0;
   private failures = 0;
   private pausedUntil = 0;
+  private lastId: string | undefined;
 
   constructor(setup: ClientSetup) {
     this.options = setup.options;
@@ -138,6 +139,7 @@ export class Client {
     }
     if (!event) return null;
     if (isObject) this.seen.set(error, event.eventId);
+    this.lastId = event.eventId;
 
     this.queue.push(event);
     if (this.queue.length > MAX_QUEUE) {
@@ -181,6 +183,11 @@ export class Client {
   /** The ingest URL this client sends to: integrations must not record their own sends. */
   get ingestUrl(): string {
     return logsUrl(this.options.endpoint);
+  }
+
+  /** The id of the last event queued for sending, e.g. to quote in a support request. */
+  get lastEventId(): string | undefined {
+    return this.lastId;
   }
 
   /** Records a message as an error without a stack, e.g. an unexpected state. */

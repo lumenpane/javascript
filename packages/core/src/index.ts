@@ -14,6 +14,7 @@ export {
   captureMessage,
   flush,
   getClient,
+  lastEventId,
   setCurrentClient,
   setExtra,
   setTag,

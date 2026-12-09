@@ -94,6 +94,14 @@ describe('Client', () => {
     expect(off.transport.send).not.toHaveBeenCalled();
   });
 
+  it('remembers the last event queued, not one beforeSend dropped', () => {
+    const { client } = setup({ beforeSend: (e) => (e.message === 'drop' ? null : e) });
+    expect(client.lastEventId).toBeUndefined();
+    const id = client.captureException(new Error('kept'));
+    client.captureException(new Error('drop'));
+    expect(client.lastEventId).toBe(id);
+  });
+
   it('lets beforeSend change or drop events', async () => {
     const { client, records, attr } = setup({
       beforeSend: (e) => (e.message.includes('drop') ? null : { ...e, message: 'scrubbed' }),

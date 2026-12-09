@@ -16,11 +16,19 @@ export function safeJson(value: unknown): string {
 }
 
 /**
+ * An Error, including one from another realm (an iframe, a `vm` context, the Next.js edge sandbox),
+ * where `instanceof Error` is false.
+ */
+function isError(value: unknown): value is Error {
+  return value instanceof Error || Object.prototype.toString.call(value) === '[object Error]';
+}
+
+/**
  * Normalizes anything that can be thrown. Errors keep their name, message and stack (with the
  * `cause` chain appended); other values become a message with no stack.
  */
 export function toException(value: unknown): ExceptionParts {
-  if (value instanceof Error) {
+  if (isError(value)) {
     return {
       type: value.name || 'Error',
       message: value.message.slice(0, MAX_MESSAGE),
@@ -37,7 +45,7 @@ export function toException(value: unknown): ExceptionParts {
 function withCauses(error: Error): string {
   let out = error.stack ?? `${error.name}: ${error.message}`;
   let cause: unknown = error.cause;
-  for (let depth = 0; cause instanceof Error && depth < 5; depth++) {
+  for (let depth = 0; isError(cause) && depth < 5; depth++) {
     out += `\nCaused by: ${cause.stack ?? `${cause.name}: ${cause.message}`}`;
     cause = cause.cause;
   }

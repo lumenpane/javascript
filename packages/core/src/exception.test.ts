@@ -12,6 +12,28 @@ describe('toException', () => {
     expect(parts.stacktrace).toContain('\nCaused by: RangeError: db down\n');
   });
 
+  it('recognises errors from another realm (vm contexts, the Next.js edge sandbox)', () => {
+    // What an error from another realm looks like here: Error-tagged, but not an `instanceof Error`.
+    const foreignError = (name: string, message: string, cause?: unknown) => ({
+      [Symbol.toStringTag]: 'Error',
+      name,
+      message,
+      stack: `${name}: ${message}\n    at handler (edge.js:1:173)`,
+      cause,
+    });
+    const foreign = foreignError(
+      'RangeError',
+      'edge quota exceeded',
+      foreignError('Error', 'root'),
+    );
+    expect(foreign instanceof Error).toBe(false);
+    const parts = toException(foreign);
+    expect(parts.type).toBe('RangeError');
+    expect(parts.message).toBe('edge quota exceeded');
+    expect(parts.stacktrace).toMatch(/^RangeError: edge quota exceeded\n/);
+    expect(parts.stacktrace).toContain('Caused by: Error: root');
+  });
+
   it('handles thrown non-errors', () => {
     expect(toException('plain')).toEqual({ type: 'Error', message: 'plain', stacktrace: '' });
     expect(toException({ code: 1 })).toEqual({

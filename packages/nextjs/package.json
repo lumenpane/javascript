@@ -1,0 +1,47 @@
+{
+  "name": "@lumenpane/nextjs",
+  "version": "0.3.0",
+  "description": "Lumenpane error tracking for Next.js: browser, Node.js and edge runtimes from one config.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumenpane/javascript.git",
+    "directory": "packages/nextjs"
+  },
+  "homepage": "https://github.com/lumenpane/javascript/tree/main/packages/nextjs#readme",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "types": "./dist/server.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.mts",
+      "edge-light": "./dist/edge.mjs",
+      "browser": "./dist/client.mjs",
+      "default": "./dist/server.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lumenpane/browser": "workspace:*",
+    "@lumenpane/core": "workspace:*",
+    "@lumenpane/node": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": ">=15.3"
+  }
+}

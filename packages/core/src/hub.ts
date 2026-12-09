@@ -27,6 +27,11 @@ export function captureMessage(message: string, context?: CaptureContext): strin
   return getClient()?.captureMessage(message, context) ?? null;
 }
 
+/** The id of the last event sent from this runtime, e.g. to quote in a support request. */
+export function lastEventId(): string | undefined {
+  return getClient()?.lastEventId;
+}
+
 /** The signed-in user, attached to later events; null clears it. */
 export function setUser(user: User | null): void {
   getClient()?.scope.setUser(user);

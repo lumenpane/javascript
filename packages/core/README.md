@@ -14,6 +14,7 @@ setUser({ id: '42', email: 'a@example.com' }) // null clears it
 setTag('tenant', 'acme'); setTags({ … }); setExtra('cart', cart)
 addBreadcrumb({ category: 'checkout', message: 'payment started' }) // sent with later errors
 await flush(2000) // → true when everything was sent
+lastEventId() // the last event's id, e.g. to quote in a support request
 ```
 
 ## Options (`init`)

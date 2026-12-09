@@ -9,6 +9,7 @@ them from any OTel SDK; these packages make it a few lines of setup.
 | [`@lumenpane/browser`](packages/browser) | Any browser app: uncaught errors and unhandled rejections |
 | [`@lumenpane/react`](packages/react) | React: error boundary and React 19 root error hooks |
 | [`@lumenpane/node`](packages/node) | Node.js: uncaught exceptions, unhandled rejections, flush on exit |
+| [`@lumenpane/nextjs`](packages/nextjs) | Next.js: browser, Node.js and edge runtimes from one config |
 | [`@lumenpane/nestjs`](packages/nestjs) | NestJS: unexpected exceptions with route context |
 | [`@lumenpane/core`](packages/core) | Shared client and transport (used by the others) |
 | [`@lumenpane/cli`](packages/cli) | CI: create releases and upload source maps |
