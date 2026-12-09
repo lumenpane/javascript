@@ -1,6 +1,6 @@
 {
   "name": "@lumenpane/core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Runtime-independent core of the Lumenpane SDKs: client, scope and OTLP transport.",
   "license": "MIT",
   "repository": {
