@@ -1,6 +1,6 @@
 {
   "name": "@lumenpane/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Lumenpane command line: create releases and upload source maps from CI.",
   "license": "MIT",
   "repository": {
