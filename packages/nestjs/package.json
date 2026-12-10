@@ -1,6 +1,6 @@
 {
   "name": "@lumenpane/nestjs",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Lumenpane error tracking for NestJS: reports unexpected exceptions with request context.",
   "license": "MIT",
   "repository": {

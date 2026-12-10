@@ -1,5 +1,12 @@
 # @lumenpane/browser
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [e10efe0]
+  - @lumenpane/core@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes

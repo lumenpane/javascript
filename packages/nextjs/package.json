@@ -1,6 +1,6 @@
 {
   "name": "@lumenpane/nextjs",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Lumenpane error tracking for Next.js: browser, Node.js and edge runtimes from one config.",
   "license": "MIT",
   "repository": {
